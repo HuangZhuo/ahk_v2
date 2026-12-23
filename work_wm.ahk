@@ -7,7 +7,7 @@
 
 #Requires AutoHotkey v2.0
 #SingleInstance Force
-#include src/common.ahk
+#Include src/windows/common.ahk
 
 if NOT WinActive("ahk_exe Obsidian.exe") {
 

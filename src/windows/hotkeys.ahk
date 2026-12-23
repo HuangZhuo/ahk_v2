@@ -1,5 +1,4 @@
 #Requires AutoHotkey v2.0
-#Include common.ahk
 
 A_HotkeyInterval := 0
 
@@ -18,16 +17,15 @@ CapsLock::Shift
 }
 
 ; Shift + 鼠标移动实现横向滚动
-#HotIf WinActive("ahk_exe EXCEL.EXE")
+#HotIf IS_WINDOWS && WinActive("ahk_exe EXCEL.EXE")
 ~Shift & WheelUp:: Send("{Left}")  ; 按住 Shift 并向上滚动滚轮时向左滚动
 ~Shift & WheelDown:: Send("{Right}") ; 按住 Shift 并向下滚动滚轮时向右滚动
-#HotIf
 
 ;任务栏音量
-#HotIf MouseIsOver("ahk_class Shell_TrayWnd")
+#HotIf IS_WINDOWS && MouseIsOver("ahk_class Shell_TrayWnd")
 WheelUp:: Send "{Volume_Up 5}"
 WheelDown:: Send "{Volume_Down 5}"
-#HotIf
+#HotIf IS_WINDOWS
 
 ; 中键左右拖动切换虚拟桌面，单击打开任务视图，任务栏上单击静音
 MButton::
@@ -70,19 +68,6 @@ MButton::
 ; 适应 Mac 的键盘布局
 ; LAlt::Ctrl
 ; LWin::Alt
-
-; datetime input
-:*:]d::
-{
-    CurrentDateTime := FormatTime("", "yyyy-MM-dd")
-    SendInput(CurrentDateTime)
-}
-
-:*:]t::
-{
-    CurrentDateTime := FormatTime("", "yyyy-MM-dd HH:mm:ss")
-    SendInput(CurrentDateTime)
-}
 
 ; quote input
 ![::
