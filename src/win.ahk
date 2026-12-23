@@ -44,42 +44,12 @@ MButton::
         if (Abs(dx) > 8 || Abs(dy) > 8)
             dragged := true
         if (Abs(dx) >= 80 && Abs(dx) > Abs(dy)) {
-            SwitchDesktop(dx < 0)
+            Send(dx < 0 ? "^#{Right}" : "^#{Left}")
             return
         }
         if released {
             if !dragged
                 Send(onTaskbar ? "{Volume_Mute}" : "#{Tab}")
-            return
-        }
-    }
-}
-
-SwitchDesktop(toRight) {
-    key := "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VirtualDesktops"
-    ids := RegRead(key, "VirtualDesktopIDs", "")
-    current := RegRead(key, "CurrentVirtualDesktop", "")
-    ; RegRead 将每个桌面的 16 字节 GUID 返回为 32 个十六进制字符
-    if (StrLen(current) = 32 && StrLen(ids) >= 32 && Mod(StrLen(ids), 32) = 0
-        && current = SubStr(ids, toRight ? -32 : 1, 32)) {
-        ShowDesktopEdge(toRight)
-        return
-    }
-    Send(toRight ? "^#{Right}" : "^#{Left}")
-}
-
-ShowDesktopEdge(rightEdge) {
-    static bar := Gui("+AlwaysOnTop -Caption +ToolWindow +E0x20 -DPIScale")
-    static hideBar := ObjBindMethod(bar, "Hide")
-    bar.BackColor := "FFAA33"
-    MouseGetPos(&x, &y)
-    loop MonitorGetCount() {
-        MonitorGet(A_Index, &left, &top, &right, &bottom)
-        if (x >= left && x < right && y >= top && y < bottom) {
-            edgeX := rightEdge ? right - 6 : left
-            edgeY := (top + bottom) // 2 - 80
-            bar.Show("NoActivate x" edgeX " y" edgeY " w6 h160")
-            SetTimer(hideBar, -350)
             return
         }
     }
