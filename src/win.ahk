@@ -27,8 +27,33 @@ CapsLock::Shift
 #HotIf MouseIsOver("ahk_class Shell_TrayWnd")
 WheelUp:: Send "{Volume_Up 5}"
 WheelDown:: Send "{Volume_Down 5}"
-MButton:: Send "{Volume_Mute}"
 #HotIf
+
+; 中键左右拖动切换虚拟桌面，单击任务栏静音
+MButton::
+{
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&startX, &startY)
+    onTaskbar := MouseIsOver("ahk_class Shell_TrayWnd")
+    dragged := false
+    loop {
+        released := KeyWait("MButton", "T0.01")
+        MouseGetPos(&x, &y)
+        dx := x - startX
+        dy := y - startY
+        if (Abs(dx) > 8 || Abs(dy) > 8)
+            dragged := true
+        if (Abs(dx) >= 80 && Abs(dx) > Abs(dy)) {
+            Send(dx < 0 ? "^#{Right}" : "^#{Left}")
+            return
+        }
+        if released {
+            if !dragged
+                Send(onTaskbar ? "{Volume_Mute}" : "{MButton}")
+            return
+        }
+    }
+}
 
 ; LWin + Alt 切换桌面预览 有BUG！
 ; LWin & Alt::
@@ -40,12 +65,6 @@ MButton:: Send "{Volume_Mute}"
 
 ;     SendInput "{Alt up}"
 ;     SendInput "{LWin up}" ; 释放 Win 键
-; }
-
-; 鼠标中键映射到多任务
-; MButton::
-; {
-;     Send("#{Tab}")
 ; }
 
 ; 适应 Mac 的键盘布局
