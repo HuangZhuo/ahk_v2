@@ -1,5 +1,6 @@
 #Requires AutoHotkey v2.0
 #Include common.ahk
+#Include functions.ahk
 
 A_HotkeyInterval := 0
 
@@ -44,7 +45,7 @@ MButton::
         if (Abs(dx) > 8 || Abs(dy) > 8)
             dragged := true
         if (Abs(dx) >= 80 && Abs(dx) > Abs(dy)) {
-            Send(dx < 0 ? "^#{Right}" : "^#{Left}")
+            SwitchDesktop(dx < 0)
             return
         }
         if released {
