@@ -29,7 +29,7 @@ WheelUp:: Send "{Volume_Up 5}"
 WheelDown:: Send "{Volume_Down 5}"
 #HotIf
 
-; 中键左右拖动切换虚拟桌面，单击任务栏静音
+; 中键左右拖动切换虚拟桌面，单击打开任务视图，任务栏上单击静音
 MButton::
 {
     CoordMode("Mouse", "Screen")
@@ -49,7 +49,7 @@ MButton::
         }
         if released {
             if !dragged
-                Send(onTaskbar ? "{Volume_Mute}" : "{MButton}")
+                Send(onTaskbar ? "{Volume_Mute}" : "#{Tab}")
             return
         }
     }
