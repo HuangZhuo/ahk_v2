@@ -1,6 +1,5 @@
 #Requires AutoHotkey v2.0
 #Include common.ahk
-#Include functions.ahk
 
 A_HotkeyInterval := 0
 
